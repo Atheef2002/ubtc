@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* 1. Import Google Fonts for UBT Campus */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;700;800;900&display=swap');
+
+@theme {
+  /* 2. Define UBT Campus Brand Colors */
+  --color-brand-primary: #222467;
+  /* UBT Navy Blue */
+  --color-brand-secondary: #CE2027;
+  /* UBT Campus Red */
+  --color-brand-light: #F8FAFC;
+  /* Light Gray Background */
+
+  /* 3. Define the Fonts */
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* 4. Global Base Styles */
+@layer base {
+  body {
+    @apply bg-white text-gray-800 font-body;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold text-brand-primary tracking-tight;
+  }
+}
+
+/* 5. Custom Animations */
+@layer utilities {
+
+  /* Preloader Wipe */
+  @keyframes wipe-down {
+    0% {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    50% {
+      clip-path: inset(0 0 0 0);
+    }
+
+    100% {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
+
+  .animate-wipe-down {
+    animation: wipe-down 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Partners Left-to-Right Marquee Scroll */
+  @keyframes scroll-ltr {
+    0% {
+      transform: translateX(-50%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-scroll-ltr {
+    /* Adjusted speed slightly so the larger images move smoothly */
+    animation: scroll-ltr 40s linear infinite;
+  }
+
+  .pause-animation {
+    animation-play-state: paused !important;
+  }
+}
