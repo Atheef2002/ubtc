@@ -11,11 +11,7 @@ const Footer = () => {
     <footer className="bg-brand-primary pt-20 pb-10 relative overflow-hidden">
       {/* Decorative Background Pattern */}
       <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: "radial-gradient(white 2px, transparent 2px)",
-          backgroundSize: "30px 30px",
-        }}
+       
       ></div>
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-secondary/20 rounded-full blur-[120px] pointer-events-none"></div>
 
